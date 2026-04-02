@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhur Garg — Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e1a;--bg2:#111827;--bg3:#1a2035;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --accent:#60a5fa;--accent2:#818cf8;--accent3:#34d399;
+  --gold:#fbbf24;
+  --card:#151c2f;--card-border:#1e293b;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* ═══ NOISE OVERLAY ═══ */
+body::before{content:'';position:fixed;inset:0;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2rem;
+  background:rgba(10,14,26,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--card-border);
+  display:flex;justify-content:space-between;align-items:center;transition:all .3s}
+nav .logo{font-family:var(--font-display);font-size:1.25rem;color:var(--accent);letter-spacing:.02em}
+nav .links{display:flex;gap:2rem}
+nav .links a{color:var(--text2);text-decoration:none;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;
+  transition:color .2s;font-weight:500}
+nav .links a:hover{color:var(--accent)}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;
+  padding:6rem 2rem 4rem}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.15}
+.hero-bg .orb1{width:600px;height:600px;background:var(--accent);top:-10%;right:-10%;animation:float 20s ease-in-out infinite}
+.hero-bg .orb2{width:400px;height:400px;background:var(--accent2);bottom:10%;left:-5%;animation:float 15s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+
+.hero-content{position:relative;max-width:800px;text-align:center}
+.hero-label{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .8s ease forwards .2s}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.1;margin-bottom:1.5rem;
+  background:linear-gradient(135deg,var(--text),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  opacity:0;animation:fadeUp .8s ease forwards .4s}
+.hero-desc{font-size:1.15rem;color:var(--text2);max-width:600px;margin:0 auto 2rem;line-height:1.7;
+  opacity:0;animation:fadeUp .8s ease forwards .6s}
+.hero-stats{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s ease forwards .8s}
+.hero-stat{text-align:center}
+.hero-stat .num{font-family:var(--font-display);font-size:2rem;color:var(--accent);display:block}
+.hero-stat .lbl{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.section-title{font-family:var(--font-display);font-size:2.2rem;margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--text),var(--text2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-desc{color:var(--text2);max-width:600px;margin-bottom:3rem;font-size:.95rem}
+
+/* ═══ ABOUT ═══ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-text p{color:var(--text2);margin-bottom:1rem;font-size:.95rem;line-height:1.8}
+.about-text p strong{color:var(--text);font-weight:600}
+.about-highlights{display:flex;flex-direction:column;gap:1rem}
+.highlight-card{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1.25rem 1.5rem;
+  transition:all .3s;position:relative;overflow:hidden}
+.highlight-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.highlight-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+  background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 0 0 3px}
+.highlight-card .hl-title{font-weight:700;font-size:.9rem;margin-bottom:.25rem;color:var(--text)}
+.highlight-card .hl-desc{font-size:.82rem;color:var(--text3);line-height:1.5}
+
+/* ═══ PROJECTS ═══ */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
+.project-card{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:1.75rem;
+  transition:all .4s cubic-bezier(.25,.46,.45,.94);position:relative;overflow:hidden;cursor:default}
+.project-card:hover{border-color:var(--accent);transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(96,165,250,.08)}
+.project-card .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.card-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  background:linear-gradient(135deg,rgba(96,165,250,.15),rgba(129,140,248,.15));border:1px solid rgba(96,165,250,.2)}
+.card-type{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;border-radius:20px;
+  background:rgba(96,165,250,.1);color:var(--accent);font-weight:600}
+.card-type.personal{background:rgba(52,211,153,.1);color:var(--accent3)}
+.card-type.internal{background:rgba(251,191,36,.1);color:var(--gold)}
+.project-card h3{font-size:1.05rem;margin-bottom:.6rem;color:var(--text);font-weight:700}
+.project-card p{font-size:.82rem;color:var(--text3);line-height:1.65;margin-bottom:1rem}
+.card-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.card-tags span{font-size:.68rem;padding:.2rem .55rem;border-radius:6px;background:var(--bg2);color:var(--text3);
+  border:1px solid var(--card-border);font-weight:500}
+
+/* ═══ SKILLS ═══ */
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.skill-category{margin-bottom:2rem}
+.skill-cat-title{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;
+  padding-bottom:.5rem;border-bottom:1px solid var(--card-border);font-weight:600}
+.skill-items{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-pill{font-size:.78rem;padding:.4rem .8rem;border-radius:8px;background:var(--card);border:1px solid var(--card-border);
+  color:var(--text2);transition:all .25s;cursor:default;font-weight:500}
+.skill-pill:hover{border-color:var(--accent);color:var(--accent);background:rgba(96,165,250,.05)}
+.skill-pill.highlight{border-color:var(--accent);color:var(--accent);background:rgba(96,165,250,.08)}
+
+/* ═══ EXPERIENCE TIMELINE ═══ */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--accent),var(--accent2),var(--accent3))}
+.timeline-item{position:relative;padding-bottom:2.5rem;padding-left:1.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2rem;top:.35rem;width:10px;height:10px;
+  border-radius:50%;background:var(--accent);border:2px solid var(--bg);margin-left:-4px}
+.timeline-item .tl-date{font-size:.72rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.timeline-item .tl-role{font-size:1rem;font-weight:700;color:var(--text);margin:.25rem 0 .15rem}
+.timeline-item .tl-company{font-size:.85rem;color:var(--text2);margin-bottom:.4rem}
+.timeline-item .tl-desc{font-size:.82rem;color:var(--text3);line-height:1.6}
+
+/* ═══ CONTACT ═══ */
+.contact{text-align:center;padding:5rem 2rem;position:relative}
+.contact-links{display:flex;gap:1.5rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.contact-link{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;border-radius:10px;
+  background:var(--card);border:1px solid var(--card-border);color:var(--text2);text-decoration:none;
+  font-size:.85rem;transition:all .3s;font-weight:500}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* ═══ SCROLL ANIMATIONS ═══ */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:768px){
+  .about-grid,.skills-wrap{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  nav .links{gap:1rem}
+  nav .links a{font-size:.75rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MG</div>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-label">Product Manager — Payments & Fintech</div>
+    <h1>Madhur Garg</h1>
+    <p class="hero-desc">Building the future of digital payments across APAC & MENA — from checkout optimization and card network integrations to AI-powered autonomous commerce.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">5+</span><span class="lbl">Years Experience</span></div>
+      <div class="hero-stat"><span class="num">7+</span><span class="lbl">Merchants Delivered</span></div>
+      <div class="hero-stat"><span class="num">30K+</span><span class="lbl">Daily Transactions</span></div>
+      <div class="hero-stat"><span class="num">3</span><span class="lbl">Regions (APAC/MENA/IN)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container reveal">
+    <div class="section-label">About</div>
+    <div class="section-title">Product thinking meets payments depth</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Product Manager at Juspay</strong>, where I own payment experiences for merchants across APAC and MENA. In the past year, I've managed 7+ merchants end-to-end — from requirement gathering to production go-live — processing over 30K transactions daily. My day-to-day spans gateway integrations, tokenization, checkout optimization, and building financial operations systems.</p>
+        <p>Before Juspay, I spent nearly two years at <strong>YES Bank</strong> building digital banking products — mobile apps, WhatsApp chatbots, and payment journeys serving millions of customers. I started my career managing infrastructure projects in <strong>Jordan</strong>, which gave me an early appreciation for large-scale execution.</p>
+        <p>I hold an <strong>MBA (Finance) from IIT Bombay</strong> and a B.Tech in EEE. Outside work, I build side projects at the intersection of AI and payments — most recently, an MCP server that mirrors Visa's Machine Payments Protocol architecture.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="hl-title">🏦 Direct Network Partnerships</div>
+          <div class="hl-desc">Worked directly with Visa to enable payments via Telegram — among the first such integrations in the region</div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-title">🌏 Multi-Market Experience</div>
+          <div class="hl-desc">Shipped payment products across India, Southeast Asia, Middle East & Africa with regulatory compliance across jurisdictions</div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-title">🤖 AI + Payments Pioneer</div>
+          <div class="hl-desc">Built agentic commerce prototype mirroring Visa's MPP — AI agents making autonomous payments using tokenized credentials</div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-title">📊 Data-Driven PM</div>
+          <div class="hl-desc">Analytics dashboards, competitor benchmarking, and metrics-driven roadmap prioritization across every role</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--bg2)">
+  <div class="container reveal">
+    <div class="section-label">Work & Projects</div>
+    <div class="section-title">What I've built</div>
+    <div class="section-desc">A mix of production systems at scale and personal explorations pushing the boundaries of payments technology.</div>
+    <div class="projects-grid">
+
+      <!-- 1. MCP / Agentic Commerce -->
+      <div class="project-card">
+        <div class="card-top">
+          <div class="card-icon">🤖</div>
+          <span class="card-type personal">Personal Project</span>
+        </div>
+        <h3>Juspay MCP Server & Agentic Commerce</h3>
+        <p>Built an MCP server exposing 7 Juspay payment tools and a multi-agent commerce system with 1-click saved-card checkout. Mirrors Visa's Machine Payments Protocol (MPP) — AI agents paying autonomously using tokenized credentials.</p>
+        <div class="card-tags">
+          <span>MCP</span><span>A2A Protocol</span><span>Claude Haiku</span><span>Visa MPP</span><span>Node.js</span>
+        </div>
+      </div>
+
+      <!-- 2. Payments Playground -->
+      <div class="project-card">
+        <div class="card-top">
+          <div class="card-icon">🧪</div>
+          <span class="card-type internal">Internal Tool</span>
+        </div>
+        <h3>Payments Playground</h3>
+        <p>Internal sandbox to simulate and debug end-to-end payment flows across gateways — auth, capture, void, refund, tokenization, MIT/CIT, recurring. Replicates edge cases like timeouts, partial captures, webhook delays, and recon mismatches.</p>
+        <div class="card-tags">
+          <span>Sandbox</span><span>QA</span><span>Edge Cases</span><span>MIT/CIT</span><span>Multi-Gateway</span>
+        </div>
+      </div>
+
+      <!-- 3. WallStreet-E -->
+      <div class="project-card">
+        <div class="card-top">
+          <div class="card-icon">🧠</div>
+          <span class="card-type personal">Personal Project</span>
+        </div>
+        <h3>WallStreet-E — AI Financial Assistant</h3>
+        <p>AI-powered "second brain" that transforms unstructured financial content into structured insights, summaries, and actionable plans. Document ingestion → context extraction → task generation with smart reminders and dynamic planning.</p>
+        <div class="card-tags">
+          <span>AI/LLM</span><span>Prompt Engineering</span><span>RAG Pipeline</span><span>Finance</span><span>Productivity</span>
+        </div>
+      </div>
+
+      <!-- 4. Co-Badged Cards -->
+      <div class="project-card">
+        <div class="card-top">
+          <div class="card-icon">💳</div>
+          <span class="card-type">Juspay</span>
+        </div>
+        <h3>Co-Badged Card Routing</h3>
+        <p>Built intelligent scheme selection logic for dual-network cards (MADA/Visa, MADA/Mastercard) based on regulatory mandates and merchant preferences. Added BIN-level support improving card recognition and auth success in KSA.</p>
+        <div class="card-tags">
+          <span>MADA</span><span>Visa</span><span>Mastercard</span><span>BIN Routing</span><span>KSA</span>
+        </div>
+      </div>
+
+      <!-- 5. Pre-Auth & Capture -->
+      <div class="project-card">
+        <div class="card-top">
+          <div class="card-icon">🔄</div>
+          <span class="card-type">Juspay</span>
+        </div>
+        <h3>Pre-Auth & Capture Flows</h3>
+        <p>Shipped Partial Capture, Multiple Partial Captures, Incremental/Decremental Auth, and Partial Auth. Feature-flag enablement via MGA lets merchants self-activate without custom engineering work.</p>
+        <div class="card-tags">
+          <span>Pre-Auth</span><span>Partial Capture</span><span>Checkout.com</span><span>Feature Flags</span><span>Travel</span>
+        </div>
+      </div>
+
+      <!-- 6. International Tokenization -->
+      <div class="project-card">
+        <div class="card-top">
+          <div class="card-icon">🔐</div>
+          <span class="card-type">Juspay</span>
+        </div>
+        <h3>International Network Tokenization</h3>
+        <p>Enabled network token storage for non-domestic cards with dynamic PAN vs. Token routing via Gateway Decider. Improved recurring payment success for hospitality & travel merchants. ECI-based risk rules.</p>
+        <div class="card-tags">
+          <span>Network Tokens</span><span>Gateway Decider</span><span>PAN Routing</span><span>ECI</span><span>Recurring</span>
+        </div>
+      </div>
+
+      <!-- 7. Recon/Payout/Settlement -->
+      <div class="project-card">
+        <div class="card-top">
+          <div class="card-icon">📊</div>
+          <span class="card-type">Juspay</span>
+        </div>
+        <h3>Settlement → Recon → Payout Module</h3>
+        <p>Designed end-to-end financial operations module — automated reconciliation from gateway settlement reports, multi-currency payouts via Morpheus + Airwallex, and the Brian Report for full fee visibility across transaction hops.</p>
+        <div class="card-tags">
+          <span>Recon</span><span>Payouts</span><span>Morpheus</span><span>Airwallex</span><span>Brian Report</span>
+        </div>
+      </div>
+
+      <!-- 8. Reseller Module -->
+      <div class="project-card">
+        <div class="card-top">
+          <div class="card-icon">🏨</div>
+          <span class="card-type">Juspay</span>
+        </div>
+        <h3>Reseller Module — Minor Hotels</h3>
+        <p>Expanded Juspay's reseller platform for a global hotel brand — cross-merchant tokenization, Forter fraud integration, custom fee layers, automated payin → recon → payout workflows, and payment link support.</p>
+        <div class="card-tags">
+          <span>Cross-Merchant Tokens</span><span>Forter</span><span>Fraud</span><span>Hospitality</span><span>Payouts</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container reveal">
+    <div class="section-label">Skills</div>
+    <div class="section-title">What I work with</div>
+    <div class="section-desc">Deep payments expertise combined with product management fundamentals and emerging AI capabilities.</div>
+    <div class="skills-wrap">
+      <div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Payments & Checkout</div>
+          <div class="skill-items">
+            <span class="skill-pill highlight">Network Tokenization</span>
+            <span class="skill-pill highlight">Co-Badged Routing</span>
+            <span class="skill-pill">BIN Management</span>
+            <span class="skill-pill">3DS Authentication</span>
+            <span class="skill-pill">PCI DSS</span>
+            <span class="skill-pill highlight">Pre-Auth / Capture</span>
+            <span class="skill-pill">Payment Orchestration</span>
+            <span class="skill-pill">Settlement & Recon</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Digital Wallets & APMs</div>
+          <div class="skill-items">
+            <span class="skill-pill highlight">Apple Pay</span>
+            <span class="skill-pill highlight">Google Pay</span>
+            <span class="skill-pill">Samsung Pay</span>
+            <span class="skill-pill">UPI</span>
+            <span class="skill-pill">Crypto (TripleA)</span>
+            <span class="skill-pill">WhatsApp Commerce</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Gateway Ecosystem</div>
+          <div class="skill-items">
+            <span class="skill-pill">Stripe</span>
+            <span class="skill-pill">Checkout.com</span>
+            <span class="skill-pill">Airwallex</span>
+            <span class="skill-pill">2C2P</span>
+            <span class="skill-pill">Antom</span>
+            <span class="skill-pill">dLocal</span>
+            <span class="skill-pill">TAP</span>
+            <span class="skill-pill">TripleA</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Product Management</div>
+          <div class="skill-items">
+            <span class="skill-pill">Product Roadmaps</span>
+            <span class="skill-pill">PRDs</span>
+            <span class="skill-pill">OKRs</span>
+            <span class="skill-pill">User Journey Design</span>
+            <span class="skill-pill">A/B Testing</span>
+            <span class="skill-pill">Sprint Planning</span>
+            <span class="skill-pill">Jira</span>
+            <span class="skill-pill">GTM Strategy</span>
+            <span class="skill-pill">Competitor Benchmarking</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Technical</div>
+          <div class="skill-items">
+            <span class="skill-pill">API Integrations</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Tableau</span>
+            <span class="skill-pill">Advanced Excel</span>
+            <span class="skill-pill">System Design</span>
+            <span class="skill-pill">Webhook Architecture</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">AI & Emerging Tech</div>
+          <div class="skill-items">
+            <span class="skill-pill highlight">MCP (Model Context Protocol)</span>
+            <span class="skill-pill highlight">A2A Protocol</span>
+            <span class="skill-pill">Visa MPP</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">LLM Integration</span>
+            <span class="skill-pill">AI Orchestration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--bg2)">
+  <div class="container reveal">
+    <div class="section-label">Experience</div>
+    <div class="section-title">Career timeline</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-date">Mar 2025 — Present</div>
+        <div class="tl-role">Product Manager — Payments & Fintech</div>
+        <div class="tl-company">Juspay Technologies, Bangalore</div>
+        <div class="tl-desc">Owning payment experiences across APAC & MENA. Managed 7+ merchants end-to-end from requirement gathering to go-live, processing 30K+ transactions daily. Gateway integrations, wallet enablement, co-badged card routing, international tokenization, pre-auth flows, and recon/payout systems. Direct partnership with Visa for Telegram payments.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">May 2023 — Mar 2025</div>
+        <div class="tl-role">Product Manager — Digital Channels</div>
+        <div class="tl-company">YES Bank Ltd, Mumbai</div>
+        <div class="tl-desc">Led mobile app and WhatsApp chatbot for payments, cards & investments. Migrated 40L+ customers to new platform. Designed 10+ digital banking journeys with RBI/NPCI compliance.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">2021 — 2023</div>
+        <div class="tl-role">MBA (Finance)</div>
+        <div class="tl-company">Indian Institute of Technology Bombay, SJMSOM</div>
+        <div class="tl-desc">CGPA: 7.68/10. Summer internship at YES Bank — improved MSME app ratings (3.4→3.6 Play Store), awarded Pre-Placement Offer.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">Jun 2018 — Jun 2020</div>
+        <div class="tl-role">Assistant Project Manager</div>
+        <div class="tl-company">Sidney Apparels, Aqaba, Jordan</div>
+        <div class="tl-desc">Managed infrastructure across 2 garment production factories. Set up 425K sq ft facility. Delivered 25+ projects on time. Implemented energy-efficiency initiatives.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container reveal">
+    <div class="section-label">Get in Touch</div>
+    <div class="section-title">Let's build something together</div>
+    <div class="contact-links">
+      <a href="mailto:madhur.garg@sjmsom.in" class="contact-link">📧 madhur.garg@sjmsom.in</a>
+      <a href="tel:+919041236975" class="contact-link">📱 +91-90412 36975</a>
+      <a href="https://www.linkedin.com/in/madhurgarg9/" class="contact-link" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/madhurdx9" class="contact-link" target="_blank">💻 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<script>
+// Scroll reveal with fallback
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// Fallback: force show all after 1s if observer doesn't fire
+setTimeout(() => {
+  revealEls.forEach(el => el.classList.add('visible'));
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.style.opacity = '1';
+    card.style.transform = 'translateY(0)';
+  });
+}, 1000);
+
+// Stagger project cards
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }, i * 80);
+    }
+  });
+}, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
+document.querySelectorAll('.project-card').forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(20px)';
+  card.style.transition = 'all .5s cubic-bezier(.25,.46,.45,.94)';
+  cardObserver.observe(card);
+});
+
+// Smooth nav highlight
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 100;
+  sections.forEach(s => {
+    const top = s.offsetTop, h = s.offsetHeight, id = s.id;
+    const link = document.querySelector('nav a[href="#' + id + '"]');
+    if (link) {
+      if (scrollY >= top && scrollY < top + h) { link.style.color = '#60a5fa'; }
+      else { link.style.color = ''; }
+    }
+  });
+});
+</script>
+</body>
+</html>
